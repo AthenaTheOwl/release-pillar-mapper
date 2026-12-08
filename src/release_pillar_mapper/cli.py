@@ -89,6 +89,7 @@ def _parser() -> argparse.ArgumentParser:
     render = subcommands.add_parser("render", help="render Markdown report")
     _event_args(render)
     render.add_argument("--output")
+    render.add_argument("--report", type=Path, help="render an annotated impact map from a committed JSONL report")
     render.set_defaults(func=_render)
 
     show = subcommands.add_parser(
@@ -132,7 +133,7 @@ def _validate_event(args: argparse.Namespace) -> int:
 
 
 def _validate_default(_args: argparse.Namespace) -> int:
-    events = sorted(Path("examples/_events").glob("*.json"))
+    events = sorted(Path("examples/_events").glob("*.json")) + sorted(Path("releases/_events").glob("*.json"))
     reports = sorted(Path("reports").glob("*.jsonl"))
     if not events:
         raise SystemExit("missing examples/_events/*.json")
@@ -171,7 +172,8 @@ def _map(args: argparse.Namespace) -> int:
 
 def _render(args: argparse.Namespace) -> int:
     event = _load_event_from_args(args)
-    impact_map = build_impact_map(event, load_registries(Path.cwd()))
+    impact_map = (_read_impact_map(args.report) if args.report else
+                  build_impact_map(event, load_registries(Path.cwd())))
     rendered = render_report(event, impact_map)
     output = Path(args.output) if args.output else Path("releases") / f"{event.id}.md"
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -217,7 +219,11 @@ def load_committed_impact_map(root: Path) -> tuple[ImpactMap, Path]:
     reports = sorted(root.glob("reports/*.jsonl"))
     if not reports:
         raise FileNotFoundError(f"no committed report found under {root / 'reports'}")
-    report_path = reports[0]
+    report_path = reports[-1]
+    return _read_impact_map(report_path), report_path
+
+
+def _read_impact_map(report_path: Path) -> ImpactMap:
     records = [
         json.loads(line)
         for line in report_path.read_text(encoding="utf-8").splitlines()
@@ -229,7 +235,7 @@ def load_committed_impact_map(root: Path) -> tuple[ImpactMap, Path]:
     )
     if impact_record is None:
         raise ValueError(f"{report_path} contains no impact_map record")
-    return ImpactMap.from_dict(impact_record), report_path
+    return ImpactMap.from_dict(impact_record)
 
 
 def render_show(impact_map: ImpactMap, report_path: Path) -> str:

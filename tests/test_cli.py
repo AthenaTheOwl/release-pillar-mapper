@@ -116,7 +116,7 @@ def test_cli_show_prints_ranked_summary(capsys) -> None:
 
     out = capsys.readouterr().out
     # headline + the committed release id
-    assert "release: 2026-04-01-example-frontier-agent-model" in out
+    assert "release: 2026-12-07-github-copilot-fusion" in out
     assert "top finding:" in out
     # ranking puts an actionable impact (not "unchanged") at row 1
     first_row = next(line for line in out.splitlines() if line.lstrip().startswith("1  "))

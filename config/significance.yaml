@@ -1,6 +1,7 @@
 {
   "vendor_allowlist": [
     "OpenAI",
+    "GitHub",
     "Anthropic",
     "Google",
     "Meta",

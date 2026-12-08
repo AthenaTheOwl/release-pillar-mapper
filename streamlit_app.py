@@ -144,7 +144,7 @@ else:
     st.info("no actionable impacts in the selected axes; every target was left unchanged.")
 
 st.caption(
-    "v0.1 ships one example release. the schema + mapper live in "
+    "the newest dated report opens first. the schema and mapper live in "
     "`src/release_pillar_mapper/`; this page reads the committed `reports/*.jsonl`. "
     "the same summary prints from the CLI: `python -m release_pillar_mapper show`. "
     "repo: github.com/AthenaTheOwl/release-pillar-mapper"
@@ -159,7 +159,7 @@ _CONFIDENCE_RANK_LIVE = _CONFIDENCE_RANK
 st.divider()
 st.subheader("map your own release")
 st.caption(
-    "the table above is the committed example. below you edit a release event and "
+    "the table above contains the published mapping. below you edit a release event and "
     "drive the real engine live: `scoring.evaluate_significance` gates it against "
     "`config/significance.yaml`, then `model.build_impact_map` matches your event "
     "text against the repo / brief / pillar registries. no lookup — same functions "

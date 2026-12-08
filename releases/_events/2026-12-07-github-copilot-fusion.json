@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-07-github-copilot-fusion",
+  "vendor": "GitHub",
+  "kind": "framework",
+  "headline": "GitHub releases per-turn model routing in the Copilot coding agent runtime",
+  "source_url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+  "ingested_at": "2026-12-08T16:23:41Z",
+  "claims": [
+    {
+      "source_anchor": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "text": "GitHub announced general availability across Copilot plans on December 7. The user selects an effort level. Fusion selects models and reasoning effort at each turn."
+    },
+    {
+      "source_anchor": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "text": "In the December 4 Coding Agent Index v2.1 snapshot reproduced by GitHub, Fusion Max scored 60 at $4.13 per task. Claude Code with Opus 5.5 Max scored 58 at $12.61. These are benchmark list-price estimates."
+    }
+  ]
+}

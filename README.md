@@ -27,33 +27,19 @@ copy and pretend it's fact.
 
 ## Try it
 
-No arguments, read-only, offline. It reads the committed report and ranks it:
-
 ```bash
 python -m release_pillar_mapper show
 ```
 
-```
-release: 2026-04-01-example-frontier-agent-model
-source : 2026-04-01-example-frontier-agent-model.jsonl
-targets: 9 mapped  |  8 actionable  |  1 left unchanged
+The newest map follows GitHub's December 7 release of Copilot Fusion. On the December 4 Coding Agent Index snapshot, Fusion Max scored 60 at $4.13 per task and Claude Code with Opus 5.5 Max scored 58 at $12.61. GitHub reports list-price estimates. For a team buying review time as well as tokens, the next comparison is cost per accepted patch on its own held-out work.
 
- #  axis    target                    direction     conf    action
-------------------------------------------------------------------
- 1  repo    agent-runtime-bench       strengthens   medium  Add one scenario that measures plan repair cost under long-ho...
- 2  repo    portfolio-signal-board    strengthens   medium  Create a follow-up card for agent-infrastructure exposure and...
- 3  brief   brief-agent-cost-curves   confirms      medium  Add a dated note on lower-cost computer-use traces.
- 4  brief   brief-eval-bottlenecks    confirms      medium  Append one sentence distinguishing benchmark gains from produ...
- 5  brief   brief-infra-margin        confirms      medium  Leave the current margin framing in place and review after th...
- 6  pillar  agent-economics           strengthens   medium  Hold the pillar and add one monitoring item for successful mu...
- 7  pillar  eval-infrastructure       strengthens   medium  Add one due-diligence question about release-specific benchma...
- 8  pillar  infra-consolidation       strengthens   medium  Keep the hedge and recheck exposure after pricing and context...
- 9  repo    brief-claim-ledger        unchanged     low     Leave brief-claim-ledger unchanged; review only if follow-on ...
-```
+The map carries that distinction into the replay tools and the December 4 AI Field Brief. It leaves the infrastructure-margin pillar unchanged because the benchmark discloses no serving margins. Read the [dated map](releases/2026-12-07-github-copilot-fusion.md) and [GitHub's release](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/).
 
-Ranked with the actionable impacts first (`invalidates`/`refutes` above
-`strengthens`/`confirms` above `unchanged`, ties broken by confidence), then a
-one-line top finding. The bottom row is the work you get to not do.
+To reproduce the published Markdown from the annotated decisions:
+
+```bash
+python -m release_pillar_mapper render --id 2026-12-07-github-copilot-fusion --report reports/2026-12-07-github-copilot-fusion.jsonl
+```
 
 ## Live demo
 
