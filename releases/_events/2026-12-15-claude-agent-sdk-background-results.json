@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-15-claude-agent-sdk-background-results",
+  "vendor": "Anthropic",
+  "kind": "framework",
+  "headline": "Claude Agent SDK Python makes waiting for background agent results an opt-in agent runtime setting",
+  "source_url": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+  "ingested_at": "2026-12-20T18:17:43Z",
+  "claims": [
+    {
+      "source_anchor": "https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194",
+      "text": "Version 0.2.194 shipped December 15. With wait_for_background_agents enabled, receive_response() can yield a later subagent result after the first result message."
+    },
+    {
+      "source_anchor": "https://github.com/anthropics/claude-agent-sdk-python/pull/1620",
+      "text": "The Python client defaults the wait option to false. In the maintainer’s controlled CLI test a delayed background subagent finished with the option on, but a background shell command was stopped in both settings."
+    }
+  ]
+}

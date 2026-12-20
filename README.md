@@ -31,14 +31,14 @@ copy and pretend it's fact.
 python -m release_pillar_mapper show
 ```
 
-The newest map follows GitHub's December 7 release of Copilot Fusion. On the December 4 Coding Agent Index snapshot, Fusion Max scored 60 at $4.13 per task and Claude Code with Opus 5.5 Max scored 58 at $12.61. GitHub reports list-price estimates. For a team buying review time as well as tokens, the next comparison is cost per accepted patch on its own held-out work.
+The December 15 Claude Agent SDK release changes what a reader can infer from the first result in a trace. Its Python client can opt in to wait for a later subagent result. In the maintainer's test that wait let a delayed subagent finish. A background shell command still stopped. The [newest map](releases/2026-12-15-claude-agent-sdk-background-results.md) turns those two outcomes into separate checks for the replay tools. [SDK release](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194) · [Maintainer’s test](https://github.com/anthropics/claude-agent-sdk-python/pull/1620)
 
-The map carries that distinction into the replay tools and the December 4 AI Field Brief. It leaves the infrastructure-margin pillar unchanged because the benchmark discloses no serving margins. Read the [dated map](releases/2026-12-07-github-copilot-fusion.md) and [GitHub's release](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/).
+The earlier [Copilot Fusion map](releases/2026-12-07-github-copilot-fusion.md) compares benchmark cost and accepted work. Neither release gives a serving-margin observation.
 
 To reproduce the published Markdown from the annotated decisions:
 
 ```bash
-python -m release_pillar_mapper render --id 2026-12-07-github-copilot-fusion --report reports/2026-12-07-github-copilot-fusion.jsonl
+python -m release_pillar_mapper render --id 2026-12-15-claude-agent-sdk-background-results --report reports/2026-12-15-claude-agent-sdk-background-results.jsonl
 ```
 
 ## Live demo
