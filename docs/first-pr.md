@@ -11,41 +11,41 @@ significance evaluator yet; no renderer yet.
 
 ## Files added
 
-- `schemas/release_event.schema.json` — R-RPM-002. Required fields:
+- `schemas/release_event.schema.json`: R-RPM-002. Required fields:
   `id`, `kind`, `source_url`, `vendor`, `headline`, `claims[]` (min
   1), `ingested_at`. `kind` enum: `model`, `eval`, `dataset`,
   `framework`.
-- `schemas/impact_map.schema.json` — R-RPM-003. Required:
+- `schemas/impact_map.schema.json`: R-RPM-003. Required:
   `release_id`, plus the three impact arrays (each may be empty
   individually but at least one must be non-empty in total).
   Each impact entry: `target_id`, `direction`, `confidence`,
   `evidence_anchor`, `recommended_action`.
-- `schemas/backscore.schema.json` — R-RPM-007. Schema only; no
+- `schemas/backscore.schema.json`: R-RPM-007. Schema only; no
   consumer in this PR.
 - `src/release_mapper/__init__.py`
-- `src/release_mapper/schema.py` — Pydantic mirrors.
-- `config/significance.yaml` — initial rules per R-RPM-004
+- `src/release_mapper/schema.py`: Pydantic mirrors.
+- `config/significance.yaml`: initial rules per R-RPM-004
   (vendor whitelist, kind+headline regex set, eval-id whitelist,
   `--force` flag mention).
-- `config/repo_index.yaml` — 3-5 placeholder repo entries with
+- `config/repo_index.yaml`: 3-5 placeholder repo entries with
   `slug`, `current_thesis_one_liner`, `coupled_pillars`.
-- `config/brief_corpus.yaml` — 3-5 placeholder brief entries.
-- `config/thesis_pillars.yaml` — 3-5 placeholder pillars.
-- `examples/_events/2026-04-EXAMPLE.json` — one example release
+- `config/brief_corpus.yaml`: 3-5 placeholder brief entries.
+- `config/thesis_pillars.yaml`: 3-5 placeholder pillars.
+- `examples/_events/2026-04-EXAMPLE.json`: one example release
   event JSON.
-- `examples/2026-04-EXAMPLE-release.md` — R-RPM-008. One model
+- `examples/2026-04-EXAMPLE-release.md`: R-RPM-008. One model
   release, two repo impacts, one brief impact, two pillar impacts.
   All `target_id` values are placeholders.
-- `tests/test_release_event_schema.py` — required-fields,
+- `tests/test_release_event_schema.py`: required-fields,
   enum-validation, and id-format tests.
-- `tests/test_impact_map_schema.py` — round-trip + the at-least-
+- `tests/test_impact_map_schema.py`: round-trip + the at-least-
   one-impact-total rule.
-- `pyproject.toml` — `pydantic`, `pyyaml`, `jsonschema`, `pytest`,
+- `pyproject.toml`: `pydantic`, `pyyaml`, `jsonschema`, `pytest`,
   `ruff`.
 
 ## Files changed
 
-None — this is the first PR after the scaffold.
+None, as this is the first PR after the scaffold.
 
 ## Verification
 

@@ -1,4 +1,4 @@
-# AGENTS.md — release-pillar-mapper
+# AGENTS.md: release-pillar-mapper
 
 Operating contract for AI agents in this repo. Same conventions as the
 rest of the portfolio.
@@ -7,7 +7,7 @@ rest of the portfolio.
 
 An event-driven mapper. Input: one frontier release (model, eval,
 dataset, framework). Output: a single typed Markdown file with three
-impact axes — repos, brief items, investing pillars — plus a per-axis
+impact axes (repos, brief items, investing pillars) plus a per-axis
 recommended action.
 
 This is not a news aggregator and not a generic "AI tracker". It is the

@@ -1,4 +1,4 @@
-# Spec 0002 - Tasks
+# Spec 0002: Tasks
 
 - [x] Add product and system docs. R-RPM-012
 - [x] Add `STATUS.md` with exact factory headings. R-RPM-012
