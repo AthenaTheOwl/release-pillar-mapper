@@ -1,8 +1,8 @@
-# Spec 0001 — Tasks
+# Spec 0001: Tasks
 
 Ordered for the first 2-3 PRs.
 
-## PR 1 — schemas and config registries
+## PR 1: schemas and config registries
 
 - [ ] Write `schemas/release_event.schema.json` (R-RPM-002).
 - [ ] Write `schemas/impact_map.schema.json` (R-RPM-003).
@@ -17,7 +17,7 @@ Ordered for the first 2-3 PRs.
 - [ ] Write `tests/test_release_event_schema.py` and
       `tests/test_impact_map_schema.py`.
 
-## PR 2 — significance + render
+## PR 2: significance + render
 
 - [ ] Write `src/release_mapper/significance.py`.
 - [ ] Write `src/release_mapper/render.py` (impact_map -> Markdown
@@ -27,7 +27,7 @@ Ordered for the first 2-3 PRs.
 - [ ] CLI wires `release-mapper significance --id` and
       `release-mapper render --id`.
 
-## PR 3 — gates and one real worked example
+## PR 3: gates and one real worked example
 
 - [ ] Copy `scripts/voice_lint.py` from portfolio (R-RPM-009).
 - [ ] Write `scripts/spec_check.py` (R-RPM-010).

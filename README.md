@@ -6,7 +6,7 @@ each say which thing you own it touches, which direction, and what to do about i
 
 ## What it does
 
-You run three coupled systems at once — a build portfolio, a brief corpus you've
+You run three coupled systems at once: a build portfolio, a brief corpus you've
 already published, and an investing book with named thesis pillars. Every release
 nudges some subset of all three, and the nudges arrive as ambient news that's gone
 by Friday. Nothing gets written down. Nothing gets revisited when the claim turns
@@ -15,14 +15,14 @@ out wrong.
 This takes one typed release event and scores it against three local registries:
 which repos it strengthens, invalidates, or leaves alone; which already-published
 briefs it confirms or refutes; which pillars it touches. Each row carries a
-direction, a confidence, and a recommended action — add a scenario, append a
+direction, a confidence, and a recommended action: add a scenario, append a
 sentence, keep the hedge. Actionable rows sort above the ones that change nothing,
 because the unchanged rows are the ones you want to skip. Releases below the
 significance threshold in `config/significance.yaml` never get mapped; without that
 gate, release-noise floods the queue and every Tuesday looks urgent.
 
 It does not fetch the web. Release claims are treated as user-supplied evidence
-with source anchors — the tool maps what you checked in, it doesn't go quote vendor
+with source anchors. The tool maps what you checked in, it doesn't go quote vendor
 copy and pretend it's fact.
 
 ## Try it
@@ -45,7 +45,7 @@ python -m release_pillar_mapper render --id 2026-12-15-claude-agent-sdk-backgrou
 
 The same impact map as a page you can poke. Pick which axes to show
 (repo / brief / pillar), watch the ranked table, the actionable-vs-unchanged
-counts, and the top finding. It reads the committed `reports/*.jsonl` directly —
+counts, and the top finding. It reads the committed `reports/*.jsonl` directly, with
 no network, no secrets.
 
 ```bash
@@ -61,15 +61,15 @@ Deploy on Streamlit Community Cloud: New app -> repo
 
 ## How it connects
 
-The three registries it scores against aren't hypothetical — they're the other
+The three registries it scores against aren't hypothetical. They're the other
 repos in the portfolio. This is the thing that watches all of them at once:
 
-- [thesis-pillar-tracker](https://github.com/AthenaTheOwl/thesis-pillar-tracker) —
+- [thesis-pillar-tracker](https://github.com/AthenaTheOwl/thesis-pillar-tracker):
   the investing pillars this mapper reads from `config/thesis_pillars.yaml` and
   recommends trims and hedges against.
-- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief) — the published
+- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief): the published
   brief corpus a release can confirm or refute, with a correction hook per item.
-- [portfolio-manifest](https://github.com/AthenaTheOwl/portfolio-manifest) — the
+- [portfolio-manifest](https://github.com/AthenaTheOwl/portfolio-manifest): the
   build portfolio whose repos get the strengthens / invalidates / unchanged verdict.
 
 ## Run it in full

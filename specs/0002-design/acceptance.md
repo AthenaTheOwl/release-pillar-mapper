@@ -1,4 +1,4 @@
-# Spec 0002 - Acceptance
+# Spec 0002: Acceptance
 
 The v0.1 implementation is accepted when these commands exit zero:
 
