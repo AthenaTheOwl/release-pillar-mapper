@@ -116,7 +116,7 @@ def test_cli_show_prints_ranked_summary(capsys) -> None:
 
     out = capsys.readouterr().out
     # headline + the committed release id
-    assert "release: 2026-12-15-claude-agent-sdk-background-results" in out
+    assert "release: 2026-12-21-claude-opus-sonnet-5-6" in out
     assert "top finding:" in out
     # ranking puts an actionable impact (not "unchanged") at row 1
     first_row = next(line for line in out.splitlines() if line.lstrip().startswith("1  "))

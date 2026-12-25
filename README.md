@@ -31,14 +31,16 @@ copy and pretend it's fact.
 python -m release_pillar_mapper show
 ```
 
-The December 15 Claude Agent SDK release changes what a reader can infer from the first result in a trace. Its Python client can opt in to wait for a later subagent result. In the maintainer's test that wait let a delayed subagent finish. A background shell command still stopped. The [newest map](releases/2026-12-15-claude-agent-sdk-background-results.md) turns those two outcomes into separate checks for the replay tools. [SDK release](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194) · [Maintainer’s test](https://github.com/anthropics/claude-agent-sdk-python/pull/1620)
+If you compare Claude Sonnet 5.5 with 5.6 and set no effort level, you are testing two changes. The model that launched on December 21 runs at medium by default, down from high. Its price per token stayed the same. Opus 5.6 adds a replay problem: when a request sends reasoning back, a changed earlier message returns an error by default. The [newest map](releases/2026-12-21-claude-opus-sonnet-5-6.md) turns those into a setting to fix and a history to save before you score either model. [Release notes](https://platform.claude.com/docs/en/release-notes/overview) · [Sonnet guide](https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide) · [Opus guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)
 
-The earlier [Copilot Fusion map](releases/2026-12-07-github-copilot-fusion.md) compares benchmark cost and accepted work. Neither release gives a serving-margin observation.
+The December 15 Claude Agent SDK release changes what a reader can infer from the first result in a trace. Its Python client can opt in to wait for a later subagent result. In the maintainer's test that wait let a delayed subagent finish. A background shell command still stopped. The [SDK map](releases/2026-12-15-claude-agent-sdk-background-results.md) turns those two outcomes into separate checks for the replay tools. [SDK release](https://github.com/anthropics/claude-agent-sdk-python/releases/tag/v0.2.194) · [Maintainer’s test](https://github.com/anthropics/claude-agent-sdk-python/pull/1620)
+
+The earlier [Copilot Fusion map](releases/2026-12-07-github-copilot-fusion.md) compares benchmark cost and accepted work. None of these releases gives a serving-margin observation.
 
 To reproduce the published Markdown from the annotated decisions:
 
 ```bash
-python -m release_pillar_mapper render --id 2026-12-15-claude-agent-sdk-background-results --report reports/2026-12-15-claude-agent-sdk-background-results.jsonl
+python -m release_pillar_mapper render --id 2026-12-21-claude-opus-sonnet-5-6 --report reports/2026-12-21-claude-opus-sonnet-5-6.jsonl
 ```
 
 ## Live demo
