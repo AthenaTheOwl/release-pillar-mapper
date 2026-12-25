@@ -1,0 +1,22 @@
+{
+  "id": "2026-12-21-claude-opus-sonnet-5-6",
+  "vendor": "Anthropic",
+  "kind": "model",
+  "headline": "Claude Opus 5.6 and Sonnet 5.6 keep their token prices and change what an agent replay must hold fixed",
+  "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+  "ingested_at": "2026-12-25T21:00:00Z",
+  "claims": [
+    {
+      "source_anchor": "https://platform.claude.com/docs/en/release-notes/overview",
+      "text": "Both models launched December 21. Opus 5.6 costs $4 per million input tokens and $20 per million output tokens. Sonnet 5.6 costs $2 and $10."
+    },
+    {
+      "source_anchor": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+      "text": "The Sonnet guide says the price per token matches Sonnet 5.5, thinking can no longer be disabled, and a request that sets no effort level runs at medium, down from high."
+    },
+    {
+      "source_anchor": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide",
+      "text": "The Opus guide says the price matches Opus 5.5. When a request sends a thinking block back, changed instructions, tools or earlier messages return a 400 error by default. Reasoning from Opus 5.6 does not carry over to another model, including in a rollback."
+    }
+  ]
+}
